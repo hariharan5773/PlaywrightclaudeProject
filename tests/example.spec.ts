@@ -25,6 +25,21 @@ test('[SCRUM-8][TC-002] should navigate to the Writing tests documentation', asy
   await expect(page.getByRole('heading', { name: 'Writing tests' })).toBeVisible();
 });
 
+test('[SCRUM-11][TC-005] should navigate from Agents to Annotations', async ({ page }) => {
+  await page.goto('https://playwright.dev/');
+  await page.getByRole('link', { name: 'Docs' }).click();
+  await page.getByRole('link', { name: 'Agents', exact: true }).click();
+
+  const nextLink = page
+    .getByRole('navigation', { name: 'Docs pages' })
+    .getByRole('link', { name: 'Next Annotations »' });
+  await nextLink.scrollIntoViewIfNeeded();
+  await nextLink.click();
+
+  await expect(page).toHaveURL(/\/docs\/test-annotations$/);
+  await expect(page.getByRole('heading', { name: 'Annotations', level: 1 })).toBeVisible();
+});
+
 test('[SCRUM-12][TC-004] should navigate from Parallelism to Parameterize tests', async ({ page }) => {
   await page.goto('https://playwright.dev/');
   await page.getByRole('link', { name: 'Docs' }).click();
