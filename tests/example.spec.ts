@@ -39,3 +39,33 @@ test('[SCRUM-11][TC-005] should navigate from Agents to Annotations', async ({ p
   await expect(page).toHaveURL(/\/docs\/test-annotations$/);
   await expect(page.getByRole('heading', { name: 'Annotations', level: 1 })).toBeVisible();
 });
+
+test('[SCRUM-12][TC-004] should navigate from Parallelism to Parameterize tests', async ({ page }) => {
+  await page.goto('https://playwright.dev/');
+  await page.getByRole('link', { name: 'Docs' }).click();
+  await page.getByRole('link', { name: 'Parallelism', exact: true }).click();
+
+  const nextLink = page
+    .getByRole('navigation', { name: 'Docs pages' })
+    .getByRole('link', { name: 'Next Parameterize tests »' });
+  await nextLink.scrollIntoViewIfNeeded();
+  await nextLink.click();
+
+  await expect(page).toHaveURL(/\/docs\/test-parameterize$/);
+  await expect(page.getByRole('heading', { name: 'Parameterize tests', level: 1 })).toBeVisible();
+});
+
+test('[SCRUM-10][TC-004] should navigate from Page object models to Screenshots', async ({ page }) => {
+  await page.goto('https://playwright.dev/');
+  await page.getByRole('link', { name: 'Docs' }).click();
+  await page.getByRole('link', { name: 'Page object models', exact: true }).click();
+
+  const nextLink = page
+    .getByRole('navigation', { name: 'Docs pages' })
+    .getByRole('link', { name: 'Next Screenshots »' });
+  await nextLink.scrollIntoViewIfNeeded();
+  await nextLink.click();
+
+  await expect(page).toHaveURL(/\/docs\/screenshots$/);
+  await expect(page.getByRole('heading', { name: 'Screenshots', level: 1 })).toBeVisible();
+});
