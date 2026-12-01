@@ -24,3 +24,18 @@ test('[SCRUM-8][TC-002] should navigate to the Writing tests documentation', asy
   await expect(page).toHaveURL(/\/docs\/writing-tests/);
   await expect(page.getByRole('heading', { name: 'Writing tests' })).toBeVisible();
 });
+
+test('[SCRUM-12][TC-004] should navigate from Parallelism to Parameterize tests', async ({ page }) => {
+  await page.goto('https://playwright.dev/');
+  await page.getByRole('link', { name: 'Docs' }).click();
+  await page.getByRole('link', { name: 'Parallelism', exact: true }).click();
+
+  const nextLink = page
+    .getByRole('navigation', { name: 'Docs pages' })
+    .getByRole('link', { name: 'Next Parameterize tests »' });
+  await nextLink.scrollIntoViewIfNeeded();
+  await nextLink.click();
+
+  await expect(page).toHaveURL(/\/docs\/test-parameterize$/);
+  await expect(page.getByRole('heading', { name: 'Parameterize tests', level: 1 })).toBeVisible();
+});
