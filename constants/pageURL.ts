@@ -4,5 +4,8 @@ export const PAGE_URLs = {
     },
     PLAYWRIGHT: {
         HOME: 'https://playwright.dev/',
+    },
+    LOGIN : {
+        PAGE: 'login'
     }
 }
