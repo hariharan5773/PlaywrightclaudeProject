@@ -133,6 +133,8 @@ mechanism.
 
 Add API URLs to the constants/apiURL.ts file and Page URLs to the constants/pageURL.ts file. Use the existing naming conventions and folder structure. Use this URL in other files instead of hardcoding it.
 
+Create API file name based on the functionality. Use loginAPI as a reference for creating new API files. Use the existing API methods and properties in your test implementation and other files. Do not create new methods or properties unless required by the test design.
+
 ---
 
 ## 5. Response Validation
