@@ -131,6 +131,8 @@ Do not hardcode:
 Use environment configuration or the existing secret-management
 mechanism.
 
+Add API URLs to the constants/apiURL.ts file and Page URLs to the constants/pageURL.ts file. Use the existing naming conventions and folder structure. Use this URL in other files instead of hardcoding it.
+
 ---
 
 ## 5. Response Validation

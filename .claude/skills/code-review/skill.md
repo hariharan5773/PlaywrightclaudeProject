@@ -27,6 +27,12 @@ Check for:
 - Incorrect database validation
 - Missing error handling
 - Broken traceability
+- Inconsistent naming conventions
+- Inconsistent folder structure
+- Page Object implementation
+- Check API URLs are added to the constants/apiURL.ts file and Page URLs to the constants/pageURL.ts file.
+- Check whether test data for the test are added to the constants/testData.ts file. Check whether appropriate naming are used for the json file based on the functionality.
+- Check whether common functions required for the test are added to the utils/commonUtils.ts file and it is used in the tests and other files.
 
 Produce:
 
