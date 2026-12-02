@@ -20,7 +20,7 @@ Rules:
 13. Add API URLs to the constants/apiURL.ts file and Page URLs to the constants/pageURL.ts file. Use the existing naming conventions and folder structure. Use this URL in other files instead of hardcoding it.
 14. If there is any test data required for the test, add it to the constants/testData.ts file. Use appropriate naming for the json file based on the functionality. Use this test data in other files instead of hardcoding it.
 15. If there are any common functions required for the test, add them to the utils/commonUtils.ts file. Use this function in other files instead of duplicating it.
-16. Create proper spec file name based on the functionality and test case to it.
+16. Create proper spec file name based on the functionality and test case to it. Use login.spec.ts as a reference for creating new spec files. Do not create new methods or properties unless required by the test design. Use page object model in spec file to implement the test case as done in login.spec.ts. Do not write locators directly in the spec file.
 
 For every generated test, ensure that the implementation corresponds
 to the original test intent.
